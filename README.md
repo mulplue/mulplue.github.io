@@ -10,7 +10,7 @@ assets/pubs/        论文缩略图（16:9 左右最合适，宽 720px 足够）
 assets/logos/       Experience 里的机构 logo
 assets/img/         profile.jpg 头像；文件不存在时显示首字母 "JC"
 assets/fonts/       Lato 400 / 700（SIL OFL 1.1 许可）
-assets/favicon.svg  标签页图标（蓝底白色 j + 橙色圆点）；favicon-32.png 和 apple-touch-icon.png 是它导出的 PNG 版本，改了 SVG 记得一起重新导出
+assets/favicon.svg  标签页图标（蓝底白色 j + 橙色圆点）；favicon-32.png、apple-touch-icon.png 和根目录的 favicon.ico 都是它导出的，改了 SVG 记得一起重新导出，并把 index.html 里图标链接的 ?v= 版本号加一
 ```
 
 ## 本地预览
