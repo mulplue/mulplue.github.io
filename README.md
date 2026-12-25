@@ -4,8 +4,8 @@
 
 ```
 index.html          所有内容都在这里
-css/style.css       样式；配色变量在文件顶部 :root 里
-js/main.js          邮箱拼装、摘要展开、作者折叠、GitHub 星数
+css/style.css       样式；浅色配色变量在 :root 里，深色在 :root[data-theme="dark"] 里
+js/main.js          深浅色切换、邮箱拼装、摘要展开、作者折叠、GitHub 星数
 assets/pubs/        论文缩略图（16:9 左右最合适，宽 720px 足够）
 assets/logos/       Experience 里的机构 logo
 assets/img/         profile.jpg 头像；文件不存在时显示首字母 "JC"
@@ -48,7 +48,8 @@ About（头像、简介、图标链接）→ Recent Research（完整论文列�
 
 - **CV 链接**：`index.html` 图标行里有注释掉的 CV 图标，把 PDF 放到 `assets/cv.pdf` 后取消注释。
 - **换字体**：把新的 woff2 放进 `assets/fonts/`，改 `css/style.css` 顶部的 `@font-face` 和 `--font` 变量即可。
-- **配色**：只改 `css/style.css` 顶部的变量。`--orange` 只做装饰用（自己名字的下划线、摘要框边线），不要用在文字上，对比度不够。
+- **配色**：只改 `css/style.css` 顶部的变量，浅色和深色两套要一起改。`--orange` 只做装饰用（自己名字的下划线、摘要框边线），不要用在文字上，对比度不够。
+- **深浅色模式**：默认跟随系统；右上角按钮手动切换后，选择只在当前标签页会话内记住（sessionStorage），关掉再打开又回到跟随系统。`index.html` `<head>` 里那段内联脚本负责在首屏渲染前定好主题，避免闪烁，不要删。
 
 ## 部署到 GitHub Pages
 

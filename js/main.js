@@ -2,6 +2,38 @@
 (function () {
   "use strict";
 
+  // ---- Light / dark. The inline script in <head> picked the starting theme;
+  // here the button flips it for this tab, and the page keeps following the
+  // system setting until the visitor makes a choice.
+  const root = document.documentElement;
+  const toggle = document.querySelector(".theme-toggle");
+  const tint = document.querySelector('meta[name="theme-color"]');
+  const system = window.matchMedia("(prefers-color-scheme: dark)");
+  const saved = () => {
+    try {
+      return sessionStorage.getItem("theme");
+    } catch (e) {
+      return null;
+    }
+  };
+  const applyTheme = (theme) => {
+    root.dataset.theme = theme;
+    if (tint) tint.content = theme === "dark" ? "#11161d" : "#fbfcfe";
+    toggle.setAttribute("aria-label", theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
+    toggle.title = toggle.getAttribute("aria-label");
+  };
+  applyTheme(root.dataset.theme === "dark" ? "dark" : "light");
+  toggle.addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try {
+      sessionStorage.setItem("theme", next);
+    } catch (e) {}
+  });
+  system.addEventListener("change", (e) => {
+    if (!saved()) applyTheme(e.matches ? "dark" : "light");
+  });
+
   // ---- Email: assembled here so the address is not in the HTML for scrapers.
   document.querySelectorAll("a[data-user][data-domain]").forEach((a) => {
     a.href = "mailto:" + a.dataset.user + "@" + a.dataset.domain;

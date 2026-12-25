@@ -1,6 +1,7 @@
 /* ==========================================================================
    Jiahe Chen — academic homepage
    Lato throughout; low-saturation blue on white, a little orange.
+   Light/dark: html[data-theme] is set by the inline script in <head>.
    ========================================================================== */
 
 @font-face {
@@ -31,15 +32,47 @@
 
   --blue: #345a8a;
   --blue-strong: #24456f;
-  --blue-line: rgba(52, 90, 138, 0.35);
+  --link-line: rgba(52, 90, 138, 0.28);   /* light underline under bio links */
 
   --orange: #e0874e;       /* decorative only, never as text */
+
+  --selection: #d9e5f3;
+  --portrait-bg: linear-gradient(155deg, #e7eef7 0%, #cfdbea 100%);
+  --portrait-shadow: 0 2px 4px rgba(27, 38, 54, 0.06), 0 10px 28px rgba(52, 90, 138, 0.14);
+  --thumb-shadow: 0 2px 8px rgba(27, 38, 54, 0.06);
 
   --font: "Lato", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei",
     system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --width: 1160px;
   --pad: 40px;
+
+  color-scheme: light;
+}
+
+/* Dark: deep blue-grey, same hues as the light theme (contrast on --bg in comments). */
+:root[data-theme="dark"] {
+  --bg: #11161d;
+  --surface: #19202a;
+  --line: #263040;
+
+  --ink: #e6ebf2;      /* 15.2:1 */
+  --text: #bfc8d4;     /* 10.8:1 */
+  --muted: #8b97a8;    /*  6.1:1 */
+  --faint: #5f6a7a;    /* decorative */
+
+  --blue: #8fb3df;     /*  8.4:1 */
+  --blue-strong: #b8cfee;
+  --link-line: rgba(143, 179, 223, 0.3);
+
+  --orange: #e3965f;
+
+  --selection: #2a3a52;
+  --portrait-bg: linear-gradient(155deg, #1d2633 0%, #263347 100%);
+  --portrait-shadow: 0 2px 4px rgba(0, 0, 0, 0.3), 0 10px 28px rgba(0, 0, 0, 0.35);
+  --thumb-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+
+  color-scheme: dark;
 }
 
 *,
@@ -62,10 +95,11 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 ::selection {
-  background: #d9e5f3;
+  background: var(--selection);
   color: var(--ink);
 }
 
@@ -105,6 +139,54 @@ button {
   padding: 0 var(--pad);
 }
 
+/* ---------- light / dark toggle ---------- */
+
+.theme-toggle {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--ink);
+  border-color: var(--faint);
+  background: var(--surface);
+}
+
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* show the moon in light mode (go dark), the sun in dark mode (go light) */
+.theme-toggle .sun,
+:root[data-theme="dark"] .theme-toggle .moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .sun {
+  display: block;
+}
+
+/* figures have white backgrounds; dim them slightly at night */
+:root[data-theme="dark"] .pub-thumb img {
+  filter: brightness(0.92);
+}
+
 /* ---------- hero ---------- */
 
 .hero {
@@ -121,8 +203,8 @@ button {
   aspect-ratio: 15 / 16;
   border-radius: 16px;
   overflow: hidden;
-  background: linear-gradient(155deg, #e7eef7 0%, #cfdbea 100%);
-  box-shadow: 0 2px 4px rgba(27, 38, 54, 0.06), 0 10px 28px rgba(52, 90, 138, 0.14);
+  background: var(--portrait-bg);
+  box-shadow: var(--portrait-shadow);
 }
 
 .portrait span {
@@ -145,7 +227,7 @@ button {
 }
 
 .hero h1 {
-  margin: 0;
+  margin: 0 0 16px;
   font-size: 40px;
   font-weight: 700;
   line-height: 1.15;
@@ -153,25 +235,14 @@ button {
   color: var(--ink);
 }
 
-.email {
-  margin: 6px 0 18px;
-  font-size: 15.5px;
-  color: var(--text);
-}
-
-.email i {
-  font-style: normal;
-  color: var(--faint);
-}
-
 .bio p {
   margin: 0 0 14px;
 }
 
 .bio a {
-  color: var(--ink);
+  color: inherit;
   text-decoration: underline;
-  text-decoration-color: var(--blue-line);
+  text-decoration-color: var(--link-line);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   transition: text-decoration-color 0.15s ease, color 0.15s ease;
@@ -266,7 +337,7 @@ h2 {
   overflow: hidden;
   background: #fff;
   border: 1px solid var(--line);
-  box-shadow: 0 2px 8px rgba(27, 38, 54, 0.06);
+  box-shadow: var(--thumb-shadow);
 }
 
 .pub-thumb img {
@@ -426,7 +497,7 @@ h2 {
 
 .duo {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   gap: 0 48px;
 }
 
