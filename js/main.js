@@ -35,8 +35,44 @@
   });
 
   // ---- Email: assembled here so the address is not in the HTML for scrapers.
+  // A mailto link does nothing visible when no mail app is set up, so a click
+  // also copies the address and shows it in a small bubble under the icon.
   document.querySelectorAll("a[data-user][data-domain]").forEach((a) => {
-    a.href = "mailto:" + a.dataset.user + "@" + a.dataset.domain;
+    const addr = a.dataset.user + "@" + a.dataset.domain;
+    a.href = "mailto:" + addr;
+    a.title = addr;
+
+    const wrap = document.createElement("span");
+    wrap.className = "mail-wrap";
+    a.replaceWith(wrap);
+    const tip = document.createElement("span");
+    tip.className = "mail-tip";
+    tip.setAttribute("role", "status");
+    wrap.append(a, tip);
+
+    let timer;
+    const show = (copied) => {
+      tip.textContent = addr;
+      if (copied) {
+        const note = document.createElement("span");
+        note.className = "mail-tip-note";
+        note.textContent = "Copied";
+        tip.append(note);
+      }
+      tip.classList.add("show");
+      clearTimeout(timer);
+      timer = setTimeout(() => tip.classList.remove("show"), 5000);
+    };
+    a.addEventListener("click", () => {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(addr).then(() => show(true), () => show(false));
+      } else {
+        show(false);
+      }
+    });
+    document.addEventListener("click", (e) => {
+      if (!wrap.contains(e.target)) tip.classList.remove("show");
+    });
   });
 
   // ---- Long author lists: keep the first 6 names (or up to your own name),

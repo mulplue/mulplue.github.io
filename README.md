@@ -5,7 +5,7 @@
 ```
 index.html          所有内容都在这里
 css/style.css       样式；浅色配色变量在 :root 里，深色在 :root[data-theme="dark"] 里
-js/main.js          深浅色切换、邮箱拼装、摘要展开、作者折叠、GitHub 星数
+js/main.js          深浅色切换、邮箱（点击时打开邮件客户端，同时复制地址并弹出提示）、摘要展开、作者折叠、GitHub 星数
 assets/pubs/        论文缩略图（16:9 左右最合适，宽 720px 足够）
 assets/logos/       Experience 里的机构 logo
 assets/img/         profile.jpg 头像；文件不存在时显示首字母 "JC"
